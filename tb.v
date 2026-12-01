@@ -8,15 +8,14 @@ module tb_traffic_light_controller;
     localparam integer YELLOW_SEC  = 3;
     localparam integer CLK_PERIOD  = 10;     // ns
 
-    // Signal vector layout: {a_red,a_yellow,a_green, b_red,b_yellow,b_green}
+    //{a_red,a_yellow,a_green, b_red,b_yellow,b_green}
     localparam [5:0] SIG_S1 = 6'b001_100;    // A green,  B red
     localparam [5:0] SIG_S2 = 6'b010_100;    // A yellow, B red
     localparam [5:0] SIG_S3 = 6'b100_001;    // A red,    B green
     localparam [5:0] SIG_S4 = 6'b100_010;    // A red,    B yellow
 
-    //--------------------------------------------------------------------------
     // DUT connections
-    //--------------------------------------------------------------------------
+
     reg  clk;
     reg  rst;
     wire a_red, a_yellow, a_green;
@@ -39,15 +38,12 @@ module tb_traffic_light_controller;
 
     wire [5:0] sig = {a_red, a_yellow, a_green, b_red, b_yellow, b_green};
 
-    //--------------------------------------------------------------------------
-    // Clock generation
-    //--------------------------------------------------------------------------
+    
+    // Clk gen
     initial clk = 1'b0;
     always #(CLK_PERIOD/2) clk = ~clk;
 
-    //--------------------------------------------------------------------------
-    // Expected-value helper functions (i = index of state visit, 0,1,2,...)
-    //--------------------------------------------------------------------------
+    
     function [5:0] expected_sig;
         input integer i;
         begin
@@ -68,9 +64,7 @@ module tb_traffic_light_controller;
         end
     endfunction
 
-    //--------------------------------------------------------------------------
-    // Monitor / checker - samples on the falling clock edge (no races)
-    //--------------------------------------------------------------------------
+    
     integer errors;
     integer idx;            // index of the state currently being observed
     integer cycles;         // clock cycles spent in the current state

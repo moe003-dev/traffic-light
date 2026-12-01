@@ -17,9 +17,7 @@ module traffic_light_controller #(
     output reg  b_green
 );
 
-    //--------------------------------------------------------------------------
     // State encoding
-    //--------------------------------------------------------------------------
     localparam [1:0] S_A_GREEN  = 2'd0,   // State 1 in the specification
                      S_A_YELLOW = 2'd1,   // State 2
                      S_B_GREEN  = 2'd2,   // State 3
@@ -31,17 +29,13 @@ module traffic_light_controller #(
     localparam integer GREEN_CYCLES  = GREEN_SEC  * CLK_FREQ_HZ;
     localparam integer YELLOW_CYCLES = YELLOW_SEC * CLK_FREQ_HZ;
 
-    //--------------------------------------------------------------------------
-    // Internal registers / wires
-    //--------------------------------------------------------------------------
+    
     reg  [1:0]  state, next_state;   // present / next state
-    reg  [31:0] count;               // clock-cycle counter
-    reg  [31:0] last_count;          // final count value for the current state
-    wire        timer_done;          // high on the last cycle of a state
+    reg  [31:0] count;               
+    reg  [31:0] last_count;          
+    wire        timer_done;          
 
-    //--------------------------------------------------------------------------
-    // Timing: how many cycles does the current state last?
-    //--------------------------------------------------------------------------
+    
     always @(*) begin
         case (state)
             S_A_GREEN,
@@ -54,7 +48,7 @@ module traffic_light_controller #(
 
     //--------------------------------------------------------------------------
     // Process 1: state register and counter (sequential)
-    //--------------------------------------------------------------------------
+
     always @(posedge clk) begin
         if (rst) begin
             state <= S_A_GREEN;
@@ -68,9 +62,8 @@ module traffic_light_controller #(
         end
     end
 
-    //--------------------------------------------------------------------------
     // Process 2: next-state logic (combinational)
-    //--------------------------------------------------------------------------
+    
     always @(*) begin
         next_state = state;              // default: stay in current state
         if (timer_done) begin
@@ -84,9 +77,8 @@ module traffic_light_controller #(
         end
     end
 
-    //--------------------------------------------------------------------------
-    // Process 3: output logic (combinational, Moore - depends on state only)
-    //--------------------------------------------------------------------------
+    
+    // Process 3: output logic (combinational
     always @(*) begin
         // Safe default: everything red, no green, no yellow
         a_red = 1'b1; a_yellow = 1'b0; a_green = 1'b0;
