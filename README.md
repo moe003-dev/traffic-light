@@ -4,7 +4,7 @@ A Verilog project that controls the traffic lights at a two-road intersection.
 
 **OHN Paired GitHub Assignment**
 
-**Authors:** `Ochimana Elijah Iko-Ojo` (moe003-dev) and `<Adegoke Duke Folahanmi>` (@github-handle-B)
+**Authors:** `Ochimana Elijah Iko-Ojo` (moe003-dev) and `Adegoke Duke Folahanmi` (@github-handle-B)
 
 ---
 
@@ -148,9 +148,6 @@ The testbench checks that:
 - The sequence returns to its starting stage.
 - Reset works even when the controller is already partway through the sequence.
 
-The waveform below provides a visual view of the simulation signals.
-
-![Waveform](docs/waveform_full.png)
 
 ## 9. Challenges and How They Were Handled
 
