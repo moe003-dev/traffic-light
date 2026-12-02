@@ -4,7 +4,7 @@ A Verilog project that controls the traffic lights at a two-road intersection.
 
 **OHN Paired GitHub Assignment**
 
-**Authors:** `<Student A name>` (@github-handle-A) and `<Student B name>` (@github-handle-B)
+**Authors:** `Ochimana Elijah Iko-Ojo` (moe003-dev) and `<Adegoke Duke Folahanmi>` (@github-handle-B)
 
 ---
 
@@ -65,10 +65,6 @@ The design was created in the following steps:
 5. Write a testbench to run the controller through its stages and check its behaviour.
 
 ## 5. Traffic Light Stages and Sequence
-
-The diagram below shows how the controller moves from one stage to the next.
-
-![State diagram](docs/state_diagram.png)
 
 The sequence is:
 
@@ -133,21 +129,6 @@ The project can be tested online using EDA Playground or locally using Icarus Ve
 5. Paste the testbench into the left editor and the main design into the right editor.
 6. Click **Run** to start the simulation.
 
-### Option 2: Run it on your computer
-
-Make sure Icarus Verilog and GTKWave are installed. Open a terminal in the project folder and run these commands:
-
-```bash
-iverilog -o sim src/traffic_light_controller.v tb/tb_traffic_light_controller.v
-vvp sim
-gtkwave dump.vcd
-```
-
-The commands do the following:
-
-1. `iverilog` compiles the traffic light design and its testbench into a simulation program named `sim`.
-2. `vvp sim` runs the simulation.
-3. `gtkwave dump.vcd` opens the waveform file so you can inspect how the signals changed during the simulation.
 
 ### Simulation results
 
@@ -180,8 +161,6 @@ Some of the main design and testing challenges were:
 - **Testbench timing conflicts:** The testbench checks the outputs on the falling edge of the clock to avoid checking them at the same moment that the design updates them.
 - **Unwanted latch behaviour:** The combinational sections include default assignments so that the design does not unintentionally create latches.
 
-**Team note:** Add any other challenges the team actually encountered and explain how they were resolved.
-
 ## 10. References and Learning Resources
 
 The following resources were used or are relevant to the concepts and tools in this project:
@@ -189,15 +168,13 @@ The following resources were used or are relevant to the concepts and tools in t
 - [HDLBits](https://hdlbits.01xz.net/wiki/Main_Page) — Verilog practice exercises.
 - [EDA Playground](https://www.edaplayground.com/) — An online environment for writing and simulating HDL designs.
 - [Nandland](https://nandland.com/) — Learning materials on digital logic and FPGA development.
-- IEEE Std 1364-2005, *Verilog Hardware Description Language*.
-- Harris & Harris, *Digital Design and Computer Architecture*.
 - [Markdown Guide](https://www.markdownguide.org/) — A guide to writing and formatting README files.
 
 ## 11. Team Contributions
 
 The team's work can be reviewed through the project's GitHub Issues, Pull Requests, and commit history.
 
-- **Student A:** Add the tasks and contributions completed by Student A.
-- **Student B:** Add the tasks and contributions completed by Student B.
+- **Adegoke Duke Folahanmi:** Made research into the necessary topics for the project, Prepared the report for the project and reviewed thr readme.
+- **Ochimana Elijah Iko-Ojo:** Typed in the code.
 
-Update this section with the actual contributions of each team member before submitting the project.
+
